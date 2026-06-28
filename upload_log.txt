@@ -1,0 +1,21 @@
+Initialized empty Git repository in F:/TRAE/Trae_international/projects_2026/01/1-7-4994155260184101531_240_xiaoxuesheng/ed1/.git/
+warning: in the working copy of 'upload_log.txt', LF will be replaced by CRLF the next time Git touches it
+[main (root-commit) 97ec584] Initial commit
+ 17 files changed, 5709 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 upload_log.txt
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》.rar
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/Qoder/ed2/main.py
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/Qoder/ed2/说明文档.txt
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/Qoder/ed3/main.py
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/Qoder/game_version.py
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/Qoder/main.py
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/重庆市江北区鸿恩实验学校四年级三班杨丰睿《新能源革命》作品/代码.txt
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/重庆市江北区鸿恩实验学校四年级三班杨丰睿《新能源革命》作品/新能源革命.bcm4
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/重庆市江北区鸿恩实验学校四年级三班杨丰睿《新能源革命》作品/新能源革命.py
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/重庆市江北区鸿恩实验学校四年级三班杨丰睿《新能源革命》作品/新能源革命创作说明.docx
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/重庆市江北区鸿恩实验学校四年级三班杨丰睿《新能源革命》作品/新能源革命视频录制模板.docx
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/重庆市江北区鸿恩实验学校四年级三班杨丰睿《新能源革命》作品/有声音代码.txt
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/重庆市江北区鸿恩实验学校四年级三班杨丰睿《新能源革命》作品/杨丰睿新能源革命介绍视频.mp4
+ create mode 100644 四年级（3）班+重庆市江北区鸿恩实验学校+杨丰睿+作品《新能源革命》/重庆市江北区鸿恩实验学校四年级三班杨丰睿《新能源革命》作品/没声音代码.txt

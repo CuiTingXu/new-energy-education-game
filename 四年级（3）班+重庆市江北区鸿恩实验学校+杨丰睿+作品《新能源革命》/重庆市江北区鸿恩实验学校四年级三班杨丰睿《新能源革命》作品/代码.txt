@@ -1,0 +1,906 @@
+import turtle
+import time
+import random
+import winsound
+
+screen = turtle.Screen()
+screen.setup(1000, 750)
+screen.title("未来的能源")
+screen.bgcolor("#87CEEB")
+screen.tracer(0)
+
+pen = turtle.Turtle()
+pen.speed(0)
+pen.hideturtle()
+
+def create_solar_shape():
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.penup()
+    t.begin_poly()
+    t.circle(60)
+    t.end_poly()
+    poly = t.get_poly()
+    screen.register_shape("solar_shape", poly)
+    t.clear()
+
+def create_wind_shape():
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.penup()
+    t.begin_poly()
+    t.goto(0, -50)
+    t.pendown()
+    t.goto(0, 50)
+    for i in range(3):
+        t.penup()
+        t.goto(0, 50)
+        t.setheading(i * 120)
+        t.pendown()
+        t.forward(50)
+        t.backward(50)
+    t.end_poly()
+    poly = t.get_poly()
+    screen.register_shape("wind_shape", poly)
+    t.clear()
+
+def create_water_shape():
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.penup()
+    t.begin_poly()
+    t.goto(-50, 0)
+    t.pendown()
+    t.circle(50, 180)
+    t.goto(50, 0)
+    t.circle(50, 180)
+    t.end_poly()
+    poly = t.get_poly()
+    screen.register_shape("water_shape", poly)
+    t.clear()
+
+def create_bio_shape():
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.penup()
+    t.begin_poly()
+    t.goto(0, -40)
+    t.pendown()
+    t.setheading(90)
+    for _ in range(2):
+        t.forward(80)
+        t.right(60)
+        t.forward(80)
+        t.right(120)
+    t.end_poly()
+    poly = t.get_poly()
+    screen.register_shape("bio_shape", poly)
+    t.clear()
+
+def create_coal_shape():
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.penup()
+    t.begin_poly()
+    t.goto(-30, -40)
+    t.pendown()
+    for _ in range(6):
+        t.forward(60)
+        t.right(60)
+    t.end_poly()
+    poly = t.get_poly()
+    screen.register_shape("coal_shape", poly)
+    t.clear()
+
+def create_oil_shape():
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.penup()
+    t.begin_poly()
+    t.goto(0, -40)
+    t.pendown()
+    t.circle(40)
+    t.end_poly()
+    poly = t.get_poly()
+    screen.register_shape("oil_shape", poly)
+    t.clear()
+
+def create_gas_shape():
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.penup()
+    t.begin_poly()
+    t.goto(-20, -40)
+    t.pendown()
+    t.circle(20)
+    t.end_poly()
+    poly = t.get_poly()
+    screen.register_shape("gas_shape", poly)
+    t.clear()
+
+def create_nuclear_shape():
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.penup()
+    t.begin_poly()
+    t.goto(0, -50)
+    t.pendown()
+    t.circle(50)
+    t.end_poly()
+    poly = t.get_poly()
+    screen.register_shape("nuclear_shape", poly)
+    t.clear()
+
+create_solar_shape()
+create_wind_shape()
+create_water_shape()
+create_bio_shape()
+create_coal_shape()
+create_oil_shape()
+create_gas_shape()
+create_nuclear_shape()
+
+def draw_title(text):
+    pen.clear()
+    pen.penup()
+    pen.goto(0, 280)
+    pen.color("#FF1493")
+    pen.write(text, align="center", font=("Comic Sans MS", 36, "bold"))
+    screen.update()
+
+def draw_text(text, y_pos, color="#333333", size=20):
+    pen.penup()
+    pen.goto(0, y_pos)
+    pen.color(color)
+    pen.write(text, align="center", font=("Comic Sans MS", size, "normal"))
+    screen.update()
+
+def create_clouds():
+    for _ in range(5):
+        x = random.randint(-400, 400)
+        y = random.randint(100, 250)
+        size = random.randint(30, 50)
+        clouds.append(draw_cloud(x, y, size))
+
+def draw_star(x, y, size, color):
+    star = turtle.Turtle()
+    star.speed(0)
+    star.hideturtle()
+    star.penup()
+    star.goto(x, y)
+    star.color(color)
+    star.begin_fill()
+    for _ in range(5):
+        star.forward(size)
+        star.right(144)
+    star.end_fill()
+    return star
+
+def draw_cloud(x, y, size):
+    cloud = turtle.Turtle()
+    cloud.speed(0)
+    cloud.hideturtle()
+    cloud.penup()
+    cloud.goto(x, y)
+    cloud.color("white")
+    cloud.begin_fill()
+    cloud.circle(size)
+    cloud.end_fill()
+    cloud.penup()
+    cloud.goto(x + size, y + size//2)
+    cloud.begin_fill()
+    cloud.circle(size * 0.8)
+    cloud.end_fill()
+    cloud.penup()
+    cloud.goto(x - size, y + size//2)
+    cloud.begin_fill()
+    cloud.circle(size * 0.8)
+    cloud.end_fill()
+    return cloud
+
+def animate_energy(t):
+    for _ in range(36):
+        t.right(10)
+        screen.update()
+        time.sleep(0.01)
+    for _ in range(36):
+        t.left(10)
+        screen.update()
+        time.sleep(0.01)
+
+def draw_solar(scale=1.0):
+    t = turtle.Turtle()
+    t.speed(0)
+    t.hideturtle()
+    t.penup()
+    t.color("#FFD700")
+    t.goto(0, -180)
+    t.begin_fill()
+    t.circle(60 * scale)
+    t.end_fill()
+    
+    for i in range(12):
+        t.penup()
+        t.goto(0, -180)
+        t.setheading(i * 30)
+        t.pendown()
+        t.forward(80 * scale)
+        t.backward(80 * scale)
+    
+    return t
+
+def draw_solar_on_turtle(t, scale=1.0):
+    t.color("#FFD700")
+    t.begin_fill()
+    t.circle(60 * scale)
+    t.end_fill()
+    
+    for i in range(12):
+        t.penup()
+        t.setheading(i * 30)
+        t.pendown()
+        t.forward(80 * scale)
+        t.backward(80 * scale)
+    
+    t.penup()
+
+def draw_wind(scale=1.0):
+    t = turtle.Turtle()
+    t.speed(0)
+    t.hideturtle()
+    t.penup()
+    t.goto(0, -200)
+    t.color("#32CD32")
+    t.pendown()
+    t.width(5 * scale)
+    t.goto(0, -100)
+    t.width(3 * scale)
+    
+    for i in range(3):
+        t.penup()
+        t.goto(0, -100)
+        t.setheading(i * 120)
+        t.pendown()
+        t.forward(50 * scale)
+        t.backward(50 * scale)
+    
+    return t
+
+def draw_wind_on_turtle(t, scale=1.0):
+    t.color("#32CD32")
+    t.pendown()
+    t.width(5 * scale)
+    t.goto(t.xcor(), t.ycor() + 100)
+    t.width(3 * scale)
+    
+    for i in range(3):
+        t.penup()
+        t.goto(t.xcor(), t.ycor() - 100)
+        t.setheading(i * 120)
+        t.pendown()
+        t.forward(50 * scale)
+        t.backward(50 * scale)
+    
+    t.penup()
+
+def draw_water(scale=1.0):
+    t = turtle.Turtle()
+    t.speed(0)
+    t.hideturtle()
+    t.penup()
+    t.color("#1E90FF")
+    t.goto(-50 * scale, -180)
+    t.begin_fill()
+    t.pendown()
+    t.circle(50 * scale, 180)
+    t.goto(50 * scale, -180)
+    t.circle(50 * scale, 180)
+    t.end_fill()
+    return t
+
+def draw_water_on_turtle(t, scale=1.0):
+    t.color("#1E90FF")
+    t.begin_fill()
+    t.pendown()
+    t.circle(50 * scale, 180)
+    t.goto(t.xcor() + 100 * scale, t.ycor())
+    t.circle(50 * scale, 180)
+    t.end_fill()
+    t.penup()
+
+def draw_bio(scale=1.0):
+    t = turtle.Turtle()
+    t.speed(0)
+    t.hideturtle()
+    t.penup()
+    t.color("#FF8C00")
+    t.goto(0, -180)
+    t.begin_fill()
+    t.pendown()
+    t.setheading(90)
+    for _ in range(2):
+        t.forward(80 * scale)
+        t.right(60)
+        t.forward(80 * scale)
+        t.right(120)
+    t.end_fill()
+    return t
+
+def draw_bio_on_turtle(t, scale=1.0):
+    t.color("#FF8C00")
+    t.begin_fill()
+    t.pendown()
+    t.setheading(90)
+    for _ in range(2):
+        t.forward(80 * scale)
+        t.right(60)
+        t.forward(80 * scale)
+        t.right(120)
+    t.end_fill()
+    t.penup()
+
+def draw_coal(scale=1.0):
+    t = turtle.Turtle()
+    t.speed(0)
+    t.hideturtle()
+    t.penup()
+    t.color("#2F4F4F")
+    t.goto(-30 * scale, -80)
+    t.begin_fill()
+    t.pendown()
+    for _ in range(6):
+        t.forward(60 * scale)
+        t.right(60)
+    t.end_fill()
+    return t
+
+def draw_coal_on_turtle(t, scale=1.0):
+    t.color("#2F4F4F")
+    t.begin_fill()
+    t.pendown()
+    for _ in range(6):
+        t.forward(60 * scale)
+        t.right(60)
+    t.end_fill()
+    t.penup()
+
+def draw_oil(scale=1.0):
+    t = turtle.Turtle()
+    t.speed(0)
+    t.hideturtle()
+    t.penup()
+    t.color("#8B4513")
+    t.goto(0, -100)
+    t.begin_fill()
+    t.pendown()
+    t.circle(40 * scale)
+    t.end_fill()
+    
+    t.penup()
+    t.goto(0, -100 + 40 * scale)
+    t.pendown()
+    t.circle(15 * scale)
+    
+    return t
+
+def draw_oil_on_turtle(t, scale=1.0):
+    t.color("#8B4513")
+    t.begin_fill()
+    t.pendown()
+    t.circle(40 * scale)
+    t.end_fill()
+    
+    t.penup()
+    t.goto(t.xcor(), t.ycor() + 40 * scale)
+    t.pendown()
+    t.circle(15 * scale)
+    
+    t.penup()
+
+def draw_gas(scale=1.0):
+    t = turtle.Turtle()
+    t.speed(0)
+    t.hideturtle()
+    t.penup()
+    t.color("#708090")
+    t.goto(-20 * scale, -90)
+    t.begin_fill()
+    t.pendown()
+    t.circle(20 * scale)
+    t.end_fill()
+    
+    t.penup()
+    t.goto(20 * scale, -90)
+    t.begin_fill()
+    t.pendown()
+    t.circle(20 * scale)
+    t.end_fill()
+    
+    t.penup()
+    t.goto(0, -90 + 20 * scale)
+    t.begin_fill()
+    t.pendown()
+    t.circle(20 * scale)
+    t.end_fill()
+    
+    return t
+
+def draw_gas_on_turtle(t, scale=1.0):
+    t.color("#708090")
+    t.begin_fill()
+    t.pendown()
+    t.circle(20 * scale)
+    t.end_fill()
+    
+    t.penup()
+    t.goto(t.xcor() + 40 * scale, t.ycor())
+    t.begin_fill()
+    t.pendown()
+    t.circle(20 * scale)
+    t.end_fill()
+    
+    t.penup()
+    t.goto(t.xcor() - 20 * scale, t.ycor() + 20 * scale)
+    t.begin_fill()
+    t.pendown()
+    t.circle(20 * scale)
+    t.end_fill()
+    
+    t.penup()
+
+def draw_nuclear_on_turtle(t, scale=1.0):
+    t.color("#9370DB")
+    t.begin_fill()
+    t.pendown()
+    t.circle(50 * scale)
+    t.end_fill()
+    
+    t.penup()
+    t.goto(t.xcor(), t.ycor() + 50 * scale)
+    t.pendown()
+    t.circle(30 * scale)
+    
+    t.penup()
+    t.goto(t.xcor(), t.ycor() + 30 * scale)
+    t.pendown()
+    t.circle(10 * scale)
+    
+    t.penup()
+
+energy_list = [
+    {"name": "太阳能", "color": "#FFD700", "type": "solar", "desc": "来自太阳的清洁能源"},
+    {"name": "风能", "color": "#32CD32", "type": "wind", "desc": "利用风力发电"},
+    {"name": "水能", "color": "#1E90FF", "type": "water", "desc": "利用水力发电"},
+    {"name": "生物质能", "color": "#FF8C00", "type": "bio", "desc": "有机物质转化的能源"}
+]
+
+current_energy_index = 0
+
+def show_energy_intro():
+    global current_energy_index, current_energy_turtle, label_turtle, new_box_turtle, old_box_turtle, current_game_item
+    
+    clear_stars()
+    
+    if current_energy_turtle:
+        current_energy_turtle.hideturtle()
+        current_energy_turtle.clear()
+        current_energy_turtle = None
+    
+    if label_turtle:
+        label_turtle.clear()
+        label_turtle = None
+    
+    if new_box_turtle:
+        new_box_turtle.clear()
+        new_box_turtle = None
+    
+    if old_box_turtle:
+        old_box_turtle.clear()
+        old_box_turtle = None
+    
+    current_game_item = 0
+    
+    pen.clear()
+    draw_title("新能源介绍")
+    
+    energy = energy_list[current_energy_index]
+    
+    if energy["type"] == "solar":
+        current_energy_turtle = draw_solar(0.7)
+    elif energy["type"] == "wind":
+        current_energy_turtle = draw_wind(0.7)
+    elif energy["type"] == "water":
+        current_energy_turtle = draw_water(0.7)
+    elif energy["type"] == "bio":
+        current_energy_turtle = draw_bio(0.7)
+    
+    screen.update()
+    
+    draw_text(f"能源名称: {energy['name']}", 180, "#FF1493", 28)
+    draw_text(f"能源描述: {energy['desc']}", 100, "#333333", 22)
+    draw_text("按空格键切换到下一个能源", 20, "#666666", 18)
+    draw_text("按B键返回主菜单", -40, "#666666", 18)
+    
+    screen.onkey(next_energy, "space")
+    screen.onkey(show_main_menu, "b")
+    screen.listen()
+
+def next_energy():
+    global current_energy_index
+    current_energy_index = (current_energy_index + 1) % len(energy_list)
+    show_energy_intro()
+
+questions = [
+    {"q": "太阳能属于新能源吗？", "a": "是", "options": ["是", "否"]},
+    {"q": "风能会产生污染吗？", "a": "不会", "options": ["会", "不会"]},
+    {"q": "太阳能板在白天能发电吗？", "a": "能", "options": ["能", "不能"]},
+    {"q": "新能源能减少温室气体排放吗？", "a": "能", "options": ["能", "不能"]}
+]
+
+current_question_index = 0
+correct_count = 0
+
+def show_question():
+    global current_question_index, current_energy_turtle, label_turtle, new_box_turtle, old_box_turtle, current_game_item
+    
+    clear_stars()
+    
+    if current_energy_turtle:
+        current_energy_turtle.hideturtle()
+        current_energy_turtle.clear()
+        current_energy_turtle = None
+    
+    if label_turtle:
+        label_turtle.clear()
+        label_turtle = None
+    
+    if new_box_turtle:
+        new_box_turtle.clear()
+        new_box_turtle = None
+    
+    if old_box_turtle:
+        old_box_turtle.clear()
+        old_box_turtle = None
+    
+    current_game_item = 0
+    
+    pen.clear()
+    draw_title("新能源知识竞答")
+    
+    if current_question_index < len(questions):
+        q = questions[current_question_index]
+        
+        for y in range(150, 130, -2):
+            pen.clear()
+            draw_title("新能源知识竞答")
+            draw_text(f"问题 {current_question_index + 1}/{len(questions)}", 220, "#FF1493", 22)
+            draw_text(q["q"], y, "#333333", 24)
+            screen.update()
+            time.sleep(0.01)
+        
+        draw_text(f"1. {q['options'][0]}", 70, "#32CD32", 22)
+        screen.update()
+        time.sleep(0.2)
+        
+        draw_text(f"2. {q['options'][1]}", 20, "#FF6347", 22)
+        screen.update()
+        time.sleep(0.2)
+        
+        draw_text("按1或2选择答案", -50, "#666666", 18)
+        draw_text("按B键返回主菜单", -110, "#666666", 18)
+        
+        screen.onkey(lambda: check_answer(q["options"][0]), "1")
+        screen.onkey(lambda: check_answer(q["options"][1]), "2")
+        screen.onkey(show_main_menu, "b")
+        screen.listen()
+    else:
+        show_quiz_result()
+
+def check_answer(answer):
+    global current_question_index, correct_count
+    q = questions[current_question_index]
+    if answer == q["a"]:
+        correct_count += 1
+        show_correct_effect()
+        draw_text("回答正确！", -20, "#32CD32", 28)
+    else:
+        show_wrong_effect()
+        draw_text(f"回答错误！正确答案是: {q['a']}", -20, "#FF6347", 28)
+    
+    screen.update()
+    time.sleep(1)
+    current_question_index += 1
+    show_question()
+
+def show_quiz_result():
+    pen.clear()
+    draw_title("竞答结果")
+    draw_text(f"你答对了 {correct_count}/{len(questions)} 题", 100, "#FF1493", 28)
+    draw_text("按B键返回主菜单", 20, "#666666", 18)
+    screen.onkey(show_main_menu, "b")
+    screen.listen()
+
+game_items = [
+    {"name": "太阳能", "type": "new", "color": "#FFD700", "draw_type": "solar"},
+    {"name": "风能", "type": "new", "color": "#32CD32", "draw_type": "wind"},
+    {"name": "水能", "type": "new", "color": "#1E90FF", "draw_type": "water"},
+    {"name": "生物质能", "type": "new", "color": "#FF8C00", "draw_type": "bio"},
+    {"name": "煤炭", "type": "old", "color": "#2F4F4F", "draw_type": "coal"},
+    {"name": "石油", "type": "old", "color": "#8B4513", "draw_type": "oil"},
+    {"name": "天然气", "type": "old", "color": "#708090", "draw_type": "gas"},
+    {"name": "核能", "type": "old", "color": "#9370DB", "draw_type": "nuclear"}
+]
+
+current_game_item = 0
+game_score = 0
+current_energy_turtle = None
+new_box_turtle = None
+old_box_turtle = None
+label_turtle = None
+dragging = False
+stars = []
+clouds = []
+
+def draw_box(t, x, y, color, label):
+    t.clear()
+    t.penup()
+    t.goto(x, y)
+    t.color(color)
+    t.begin_fill()
+    for _ in range(2):
+        t.forward(180)
+        t.right(90)
+        t.forward(140)
+        t.right(90)
+    t.end_fill()
+    t.penup()
+    t.goto(x + 90, y - 70)
+    t.color("white")
+    t.write(label, align="center", font=("Comic Sans MS", 20, "bold"))
+    screen.update()
+
+def create_decorations():
+    for _ in range(8):
+        x = random.randint(-450, 450)
+        y = random.randint(200, 350)
+        size = random.randint(15, 25)
+        color = random.choice(["#FFD700", "#FF69B4", "#00CED1", "#FF6347"])
+        stars.append(draw_star(x, y, size, color))
+
+def clear_stars():
+    for star in stars:
+        star.clear()
+    stars.clear()
+
+def show_sorting_game():
+    global current_game_item, game_score, current_energy_turtle, new_box_turtle, old_box_turtle, label_turtle, stars, clouds
+    
+    if current_game_item == 0:
+        game_score = 0
+        clear_stars()
+        create_decorations()
+    
+    if new_box_turtle:
+        new_box_turtle.clear()
+        new_box_turtle = None
+    
+    if old_box_turtle:
+        old_box_turtle.clear()
+        old_box_turtle = None
+    
+    pen.clear()
+    draw_title("能源分类游戏")
+    draw_text(f"得分: {game_score}/{len(game_items)}", 240, "#FF1493", 24)
+    draw_text("拖动能源到正确的箱子", 180, "#333333", 20)
+    draw_text("按B键返回主菜单", -320, "#666666", 16)
+    
+    new_box_turtle = turtle.Turtle()
+    new_box_turtle.speed(0)
+    new_box_turtle.hideturtle()
+    draw_box(new_box_turtle, -350, -220, "#32CD32", "新能源")
+    
+    old_box_turtle = turtle.Turtle()
+    old_box_turtle.speed(0)
+    old_box_turtle.hideturtle()
+    draw_box(old_box_turtle, 170, -220, "#FF6347", "常规能源")
+    
+    if current_game_item < len(game_items):
+        item = game_items[current_game_item]
+        
+        current_energy_turtle = turtle.Turtle()
+        current_energy_turtle.speed(0)
+        current_energy_turtle.penup()
+        current_energy_turtle.goto(-35, 50)
+        current_energy_turtle.color(item["color"])
+        current_energy_turtle.shapesize(0.5)
+        
+        if item["draw_type"] == "solar":
+            current_energy_turtle.shape("solar_shape")
+        elif item["draw_type"] == "wind":
+            current_energy_turtle.shape("wind_shape")
+        elif item["draw_type"] == "water":
+            current_energy_turtle.shape("water_shape")
+        elif item["draw_type"] == "bio":
+            current_energy_turtle.shape("bio_shape")
+        elif item["draw_type"] == "coal":
+            current_energy_turtle.shape("coal_shape")
+        elif item["draw_type"] == "oil":
+            current_energy_turtle.shape("oil_shape")
+        elif item["draw_type"] == "gas":
+            current_energy_turtle.shape("gas_shape")
+        elif item["draw_type"] == "nuclear":
+            current_energy_turtle.shape("nuclear_shape")
+        
+        current_energy_turtle.showturtle()
+        
+        screen.update()
+        
+        label_turtle = turtle.Turtle()
+        label_turtle.speed(0)
+        label_turtle.hideturtle()
+        label_turtle.penup()
+        label_turtle.goto(0, -30)
+        label_turtle.color(item["color"])
+        label_turtle.write(item["name"], align="center", font=("Comic Sans MS", 22, "bold"))
+        screen.update()
+        
+        current_energy_turtle.onclick(drag_start)
+        
+        screen.onkey(show_main_menu, "b")
+        screen.listen()
+    else:
+        show_sorting_result()
+
+def drag_start(x, y):
+    global dragging
+    dragging = True
+    current_energy_turtle.ondrag(drag_drag)
+    current_energy_turtle.onclick(drag_end)
+    drag_drag(x, y)
+
+def drag_drag(x, y):
+    global dragging
+    if dragging:
+        current_energy_turtle.goto(x, y)
+        label_turtle.goto(x, y - 80)
+        screen.update()
+
+def drag_end(x, y):
+    global dragging, current_game_item, game_score
+    dragging = False
+    current_energy_turtle.ondrag(None)
+    current_energy_turtle.onclick(None)
+    
+    item = game_items[current_game_item]
+    pos = current_energy_turtle.pos()
+    
+    in_new_box = -350 < pos[0] < -170 and -360 < pos[1] < -220
+    in_old_box = 170 < pos[0] < 350 and -360 < pos[1] < -220
+    
+    if in_new_box and item["type"] == "new":
+        game_score += 1
+        show_correct_effect()
+        draw_text("分类正确！", 80, "#32CD32", 32)
+    elif in_old_box and item["type"] == "old":
+        game_score += 1
+        show_correct_effect()
+        draw_text("分类正确！", 80, "#32CD32", 32)
+    else:
+        show_wrong_effect()
+        draw_text("分类错误！", 80, "#FF6347", 32)
+    
+    screen.update()
+    time.sleep(1)
+    current_energy_turtle.hideturtle()
+    label_turtle.clear()
+    current_game_item += 1
+    show_sorting_game()
+
+def show_correct_effect():
+    winsound.Beep(800, 200)
+    effect = turtle.Turtle()
+    effect.speed(0)
+    effect.hideturtle()
+    effect.penup()
+    effect.goto(0, 0)
+    effect.color("#FFD700")
+    
+    for i in range(8):
+        effect.penup()
+        effect.goto(0, 0)
+        effect.setheading(i * 45)
+        effect.pendown()
+        effect.forward(50)
+        effect.backward(50)
+        screen.update()
+        time.sleep(0.05)
+    
+    effect.clear()
+    effect.hideturtle()
+
+def show_wrong_effect():
+    winsound.Beep(200, 300)
+    effect = turtle.Turtle()
+    effect.speed(0)
+    effect.hideturtle()
+    effect.penup()
+    effect.goto(-30, 0)
+    effect.color("#FF0000")
+    effect.width(5)
+    
+    effect.pendown()
+    effect.goto(30, 60)
+    effect.penup()
+    effect.goto(30, 0)
+    effect.pendown()
+    effect.goto(-30, 60)
+    
+    screen.update()
+    time.sleep(0.3)
+    
+    effect.clear()
+    effect.hideturtle()
+
+def show_sorting_result():
+    global new_box_turtle, old_box_turtle
+    
+    clear_stars()
+    
+    if new_box_turtle:
+        new_box_turtle.clear()
+        new_box_turtle = None
+    
+    if old_box_turtle:
+        old_box_turtle.clear()
+        old_box_turtle = None
+    
+    pen.clear()
+    draw_title("分类游戏结果")
+    draw_text(f"你得分: {game_score}/{len(game_items)}", 100, "#FF1493", 28)
+    draw_text("按B键返回主菜单", 20, "#666666", 18)
+    screen.onkey(show_main_menu, "b")
+    screen.listen()
+
+def show_main_menu():
+    global current_energy_turtle, label_turtle, new_box_turtle, old_box_turtle, current_game_item
+    
+    clear_stars()
+    
+    if current_energy_turtle:
+        current_energy_turtle.hideturtle()
+        current_energy_turtle.clear()
+        current_energy_turtle = None
+    
+    if label_turtle:
+        label_turtle.clear()
+        label_turtle = None
+    
+    if new_box_turtle:
+        new_box_turtle.clear()
+        new_box_turtle = None
+    
+    if old_box_turtle:
+        old_box_turtle.clear()
+        old_box_turtle = None
+    
+    current_game_item = 0
+    
+    pen.clear()
+    draw_title("未来的能源")
+    draw_text("请选择一个功能:", 150, "#333333", 22)
+    draw_text("1. 新能源介绍", 80, "#FFD700", 24)
+    draw_text("2. 知识竞答", 10, "#32CD32", 24)
+    draw_text("3. 能源分类游戏", -60, "#1E90FF", 24)
+    draw_text("按数字键1-3选择功能", -140, "#666666", 18)
+    
+    screen.onkey(show_energy_intro, "1")
+    screen.onkey(show_question, "2")
+    screen.onkey(show_sorting_game, "3")
+    screen.listen()
+
+create_clouds()
+show_main_menu()
+screen.update()
+turtle.done()
+
+新能源介绍这里，水能的图形往上挪点，生物质能图形和对应的字往右边挪点，风能的图形往下移
